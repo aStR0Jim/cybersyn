@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+THEME="${1:-}"
+THEMES_ROOT="$HOME/.config/cybersyn/themes"
+THEME_DIR="$THEMES_ROOT/$THEME"
+WAYBAR_DIR="$HOME/.config/waybar"
+QT_DIR="$HOME/.config/quickshell"
+
+if [ -z "$THEME" ] || [ ! -d "$THEME_DIR" ]; then
+  echo "usage: $(basename "$0") <theme>" >&2
+  echo "available themes:" >&2
+  ls "$THEMES_ROOT" >&2
+  exit 1
+fi
+
+# 1. Point Waybar at the theme's CSS and restart it
+ln -sfn "$THEME_DIR/waybar/style.css" "$WAYBAR_DIR/style.css"
+pkill -x waybar
+setsid -f waybar >/dev/null 2>&1
+
+# 2. Point quickshell at the theme's QML and restart it
+ln -sfn "$THEME_DIR/quickshell/shell.qml" "$QT_DIR/shell.qml"
+pkill -x quickshell
+setsid -f qs -p "$QT_DIR/shell.qml" >/dev/null 2>&1
+
+# 3. Optional: Hyprland borders/colors
+# hyprctl keyword general:col.active_border "rgba(33ccffee 45deg)"
