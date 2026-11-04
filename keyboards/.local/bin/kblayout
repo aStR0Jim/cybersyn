@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+name=$(hyprctl devices -j | jq -r '.keyboards[] | select(.name=="at-translated-set-2-keyboard") | .active_keymap')
+case "$name" in
+*Russian*) echo "РУС" ;;
+*Spanish*) echo "ES" ;;
+*) echo "$name" ;;
+esac

@@ -1,0 +1,21 @@
+// Define mnemonic as a variant of the Russian layout
+partial alphanumeric_keys
+xkb_symbols "mnemonic" {
+    // Inherit from standard XKB phonetic base
+    include "ru(phonetic)"
+
+    name[Group1]= "Russian (Windows Mnemonic)";
+
+    // Overrides for exact single keys matching Windows Mnemonic
+    key <AD01> { [ Cyrillic_ya,       Cyrillic_YA       ] }; // Q -> я / Я
+    key <AD02> { [ Cyrillic_sha,      Cyrillic_SHA      ] }; // W -> ш / Ш
+    key <AD11> { [ Cyrillic_shcha,    Cyrillic_SHCHA    ] }; // [ (Right of P) -> щ / Щ
+    key <AB01> { [ Cyrillic_ze,       Cyrillic_ZE       ] }; // C -> ц / Ц
+    key <AB02> { [ Cyrillic_zhe,      Cyrillic_ZHE      ] }; // X -> ж / Ж
+    key <AB03> { [ Cyrillic_tse,      Cyrillic_TSE      ] }; // C -> ц / Ц
+    key <AB04> { [ Cyrillic_ve,       Cyrillic_VE       ] }; // C -> ц / Ц
+    key <TLDE> { [ Cyrillic_hardsign, Cyrillic_HARDSIGN ] }; // ` -> ъ / Ъ
+    key <AC10> { [ Cyrillic_e,        Cyrillic_E        ] }; // ; (Right of L) -> э / Э
+    key <AC11> { [ Cyrillic_softsign, Cyrillic_SOFTSIGN ] }; // ' -> ь / Ь
+    key <AC12> { [ Cyrillic_hardsign, Cyrillic_HARDSIGN ] }; // ' -> ь / Ь
+};

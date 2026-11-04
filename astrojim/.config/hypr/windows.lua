@@ -44,5 +44,10 @@ hl.window_rule({
 	float = true,
 })
 
-hl.layer_rule({ match = { namespace = "waybar" }, blur = true })
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.2 })
 hl.layer_rule({ match = { namespace = "kitty" }, blur = true })
+-- hl.layer_rule({ match = { namespace = "waybar" }, ignore_alpha = 1 })
+
+-- Monitors
+
+-- hl.monitor({ output = "eDP-1", reserved_area = { top = 35, bottom = 0, left = 0, right = 0 } })

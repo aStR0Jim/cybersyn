@@ -1,15 +1,15 @@
 import Quickshell
 import QtQuick
 import Quickshell.Wayland
-import QtQuick.Effects 
+import QtQuick.Effects
 
 PanelWindow {
     // Basic Window Setup
     anchors {
-    top: true
-    bottom: true
-    left: true
-    right: true
+        top: true
+        bottom: true
+        left: true
+        right: true
     }
     color: "transparent"
 
@@ -18,7 +18,7 @@ PanelWindow {
     // --- LAYER 1: The Background ---
     Image {
         id: background
-        z: 0 
+        z: 0
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         source: "/home/astrojim/.config/cybersyn/themes/apocalypsis/background.png"
@@ -46,23 +46,22 @@ PanelWindow {
     Text {
         id: clockText
         z: 1
-        
+
         x: 550
-        y: 133
-        
+        y: 137
+
         renderType: Text.CurveRendering
         opacity: 0
 
         layer.enabled: true
         layer.smooth: true
 
-        font.pixelSize: 190 
+        font.pixelSize: 190
         font.family: "Roboto"
         font.bold: true
         color: "#FFFFFF"
         text: Qt.formatDateTime(clock.date, "hh:mm")
     }
-
 
     MultiEffect {
         source: clockText
@@ -84,12 +83,11 @@ PanelWindow {
         z: 2
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        
+
         source: "/home/astrojim/.config/cybersyn/themes/apocalypsis/foreground.png"
         visible: false
     }
 
-    
     MultiEffect {
         source: foreground
         anchors.fill: foreground
