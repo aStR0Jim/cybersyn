@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+import sys
+import hashlib
+import string
+import getpass
+import argparse
+
+SEED = "7300"
+ITERATIONS = 200_000
+DEFAULT_LENGTH = 16
+SYMBOLS = "!+@$%_"
+ALPHABET = string.ascii_letters + string.digits + SYMBOLS
+
+# 1. CORE FUNCTION (Importable by your future GUI app)
+def generate_password(website_id: str, global_password: str, version: int = 1) -> str:
+    clean_website = website_id.strip().lower()
+    salt = f"{clean_website}:v{version}:{SEED}".encode("utf-8")
+    pass_bytes = global_password.encode("utf-8")
+
+    derived_bytes = hashlib.pbkdf2_hmac(
+        hash_name="sha256",
+        password=pass_bytes,
+        salt=salt,
+        iterations=ITERATIONS,
+        dklen=(DEFAULT_LENGTH + 2) * 4,
+    )
+
+    def get_num(offset: int) -> int:
+        chunk = derived_bytes[offset * 4 : (offset + 1) * 4]
+        return int.from_bytes(chunk, byteorder="big")
+
+    password_chars = []
+    for i in range(DEFAULT_LENGTH):
+        char_index = get_num(i) % len(ALPHABET)
+        password_chars.append(ALPHABET[char_index])
+
+    if not any(c in SYMBOLS for c in password_chars):
+        target_pos = get_num(DEFAULT_LENGTH) % DEFAULT_LENGTH
+        symbol_index = get_num(DEFAULT_LENGTH + 1) % len(SYMBOLS)
+        password_chars[target_pos] = SYMBOLS[symbol_index]
+
+    return "".join(password_chars)
+
+
+# 2. CLI INTERFACE (Handles Terminal inputs & GUI invocation flags)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Deterministic Password Generator")
+    parser.add_argument("website", help="Website domain or app name")
+    parser.add_argument("-p", "--password", help="Master password (for non-interactive/GUI use)")
+    parser.add_argument("-v", "--version", type=int, default=1, help="Password version bump")
+
+    args = parser.parse_args()
+
+    # If password is passed via CLI flag (GUI use), use it.
+    # Otherwise, fall back to interactive prompt (Terminal use).
+    master_pass = args.password if args.password else getpass.getpass("Master Password: ")
+
+    print("")
+    print(generate_password(args.website, master_pass, args.version))

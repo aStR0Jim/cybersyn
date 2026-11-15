@@ -3,7 +3,7 @@ hl.config({
 	general = {
 		gaps_in = 4,
 		-- gaps_out = 10,
-		gaps_out = { top = 47, right = 8, bottom = 8, left = 8 },
+		gaps_out = { top = 8, right = 8, bottom = 8, left = 8 },
 
 		border_size = 2,
 
@@ -27,7 +27,7 @@ hl.config({
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
-		inactive_opacity = 0.9,
+		inactive_opacity = 1.0,
 
 		shadow = {
 			enabled = true,

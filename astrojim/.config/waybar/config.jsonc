@@ -1,7 +1,7 @@
 {
-    "exclusive": false,
+    "exclusive": true,
     "layer": "top",
-    "height": 52, //30
+    "height": 40, //30
     "margin-top": 0, "margin-left": 0, "margin-right": 0, "margin-bottom": 0, //5990
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["clock"],
@@ -31,12 +31,13 @@
 	    "format-wifi": "󰤨",
 	    "format-ethernet": "",
 	    "format-disconnected": "󰤮", //An empty format will hide the module.
-	    "format-disconnected": "",
+	    // "format-disconnected": "",
 	    "tooltip-format": "{ifname}",
 	    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
 	    "tooltip-format-ethernet": "{ifname}",
 	    "tooltip-format-disconnected": "Disconnected",
-	    "max-length": 50
+	    "max-length": 50,
+      "on-click": "kitty --class nmtui -e nmtui"
     },
     "bluetooth": {
       "format": "󰂲",
@@ -48,7 +49,7 @@
 	    "format": "{icon}",
       "tooltip-format": "{volume}%",
 	    "format-bluetooth": "{volume}% {icon}",
-	    "format-muted": "",
+	    "format-muted": "󰸈",
 	    "format-icons": {
 		    "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
 		    "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
