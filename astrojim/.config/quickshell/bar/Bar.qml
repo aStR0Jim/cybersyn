@@ -129,7 +129,7 @@ PanelWindow {
             Battery {}
 
             BarText {
-                text: ""
+                text: ""
             }
         }
     }

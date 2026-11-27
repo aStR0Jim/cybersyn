@@ -79,6 +79,9 @@ Item {
                 if (root.charge <= 10)
                     return "#de4231";
             }
+            if (root.charging) {
+                return "#78ff7d";
+            }
             return "#cfebff";
         }
     }

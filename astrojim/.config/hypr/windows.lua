@@ -44,6 +44,18 @@ hl.window_rule({
 	float = true,
 })
 
+-- Godot play test rules
+hl.window_rule({
+	name = "fix-godot-play",
+	match = { initial_title = "Godot", title = "negative:^(.*Godot Engine.*)$" },
+
+	-- float = true,
+	stay_focused = true,
+	workspace = "empty",
+	fullscreen = true,
+	-- center = true,
+})
+
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.2 })
 hl.layer_rule({ match = { namespace = "kitty" }, blur = true })
 -- hl.layer_rule({ match = { namespace = "waybar" }, ignore_alpha = 1 })
