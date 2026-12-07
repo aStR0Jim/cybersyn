@@ -128,9 +128,7 @@ PanelWindow {
 
             Battery {}
 
-            BarText {
-                text: ""
-            }
+            Power {}
         }
     }
 }

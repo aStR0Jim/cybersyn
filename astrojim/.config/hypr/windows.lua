@@ -60,6 +60,14 @@ hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.
 hl.layer_rule({ match = { namespace = "kitty" }, blur = true })
 -- hl.layer_rule({ match = { namespace = "waybar" }, ignore_alpha = 1 })
 
+-- nmtui floating window
+hl.window_rule({
+	match = { class = "^(floating-nmtui)$" },
+	float = true,
+	-- size = "650 500",
+	center = true,
+})
+
 -- Monitors
 
 -- hl.monitor({ output = "eDP-1", reserved_area = { top = 35, bottom = 0, left = 0, right = 0 } })

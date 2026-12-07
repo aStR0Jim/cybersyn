@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-import sys
-import hashlib
-import string
-import getpass
 import argparse
+import getpass
+import hashlib
+import os
+import shutil
+import string
+import subprocess
+import sys
 
 SEED = "7300"
 ITERATIONS = 200_000
@@ -41,6 +44,32 @@ def generate_password(website_id: str, global_password: str, version: int = 1) -
 
     return "".join(password_chars)
 
+def copy_to_clipboard(text: str) -> bool:
+    """Copies text to Linux clipboard using Wayland (wl-copy) or X11 (xclip/xsel)."""
+    is_wayland = os.environ.get("XDG_SESSION_TYPE") == "wayland" or os.environ.get(
+        "WAYLAND_DISPLAY"
+    )
+
+    if is_wayland and shutil.which("wl-copy"):
+        subprocess.run(["wl-copy"], input=text.encode("utf-8"), check=True)
+        return True
+    elif shutil.which("xclip"):
+        subprocess.run(
+            ["xclip", "-selection", "clipboard"],
+            input=text.encode("utf-8"),
+            check=True,
+        )
+        return True
+    elif shutil.which("xsel"):
+        subprocess.run(
+            ["xsel", "--clipboard", "--input"],
+            input=text.encode("utf-8"),
+            check=True,
+        )
+        return True
+
+    return False
+
 
 # 2. CLI INTERFACE (Handles Terminal inputs & GUI invocation flags)
 if __name__ == "__main__":
@@ -48,12 +77,27 @@ if __name__ == "__main__":
     parser.add_argument("website", help="Website domain or app name")
     parser.add_argument("-p", "--password", help="Master password (for non-interactive/GUI use)")
     parser.add_argument("-v", "--version", type=int, default=1, help="Password version bump")
+    parser.add_argument("-o", "--output", action="store_true", help="Print password to terminal instead of copying")
 
     args = parser.parse_args()
 
     # If password is passed via CLI flag (GUI use), use it.
     # Otherwise, fall back to interactive prompt (Terminal use).
-    master_pass = args.password if args.password else getpass.getpass("Master Password: ")
+    master_pass = (
+        args.password
+        if args.password
+        else getpass.getpass("Master Password: ")
+    )
+    generated = generate_password(args.website, master_pass, args.version)
 
-    print("")
-    print(generate_password(args.website, master_pass, args.version))
+    if args.output:
+        print(generated)
+    else:
+        if copy_to_clipboard(generated):
+            print("\nCopied to clipboard")
+        else:
+            print(
+                "Error: No clipboard tool found (install wl-clipboard or xclip).",
+                file=sys.stderr,
+            )
+            print(f"Password: {generated}")

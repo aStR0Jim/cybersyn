@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Networking
 import "../core/"
 
@@ -62,6 +63,13 @@ Item {
             if (root.signalStrength >= 20)
                 return "󰤟";
             return "󰤯"; // Always include a fallback string return
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: Quickshell.execDetached(["kitty", "--class", "floating-nmtui", "-e", "nmtui"])
         }
     }
 }
